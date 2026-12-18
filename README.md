@@ -51,6 +51,11 @@ This tool is a fast **structural pre-checker** for triaging untagged or misconfi
 
 For high-volume public-sector archives or complex forms requiring human-verified PDF/UA remediation and semantic HTML5 conversion, see [pastlight.dev/pdf-accessibility.html](https://pastlight.dev/pdf-accessibility.html).
 
+## More Local-First Developer Tools & Enterprise MCP by Past Light
+
+- **Zero-Port Offline IDE & AI-Agent Pre-Commit Gates (8 JetBrains Plugins, 55 Stdio MCP Tools):** [PastLiiight/local-precommit-mcp-gates](https://github.com/PastLiiight/local-precommit-mcp-gates)
+- **Enterprise Self-Hosted Streamable-HTTP Docker MCP & Security Audits:** Fixed-scope `$490` MCP/AI-app security audits, `$1,800–$3,500` private OAuth + Audit Log Docker MCP builds, and team offline licensing at [pastlight.dev/ai-rescue.html](https://pastlight.dev/ai-rescue.html) · [pastlight.dev](https://pastlight.dev/)
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
