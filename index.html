@@ -858,7 +858,7 @@
       <section class="sheet" id="remediation-intake">
         <div class="sheet-head">
           <h2 data-en>2. Need This Fixed Before April 26, 2027? Request a Free 2-Page Sample or Batch Remediation</h2>
-          <h2 data-zh>2. 需要专业团队代改？一键申请免费 2 页实改样卷或预订 $390–$1,500 批量整改</h2>
+          <h2 data-zh>2. 需要专业团队代改？一键申请免费 2 页实改样卷或预订 $390–$2,400 批量整改</h2>
           <span class="meta" data-en>PAC 2026 + NVDA verified · Public / non-sensitive documents only</span>
           <span class="meta" data-zh>PAC 2026 机检全绿 + NVDA 读屏复测 · 仅受理公开非涉敏文档</span>
         </div>
@@ -897,13 +897,13 @@
             <div>
               <div class="cta-tier-name" data-en>Bulk Batch / Library Pack</div>
               <div class="cta-tier-name" data-zh>多文档批量整改包</div>
-              <div class="cta-tier-price" data-en>$690–$1,500+ · batch</div>
-              <div class="cta-tier-price" data-zh>¥4,999–¥10,800+ · 批次包干</div>
+              <div class="cta-tier-price" data-en>$1,200–$2,400 · multi-doc</div>
+              <div class="cta-tier-price" data-zh>¥8,500+ · 多文档包干</div>
               <div class="cta-tier-desc" data-en>Multi-document catalogs, course handbooks, or PDF-to-Accessible-HTML5 migration with full PAC/NVDA verification pack.</div>
               <div class="cta-tier-desc" data-zh>多份产品目录、高校公开手册批量整改或转 WCAG 2.1 AA 语义网页，附完整 PAC 2026 / NVDA 验收包。</div>
             </div>
-            <button type="button" class="tier-pick" data-pick-tier="batch-remediation-pack" data-en>Reserve Bulk Batch ($390–$1,500) →</button>
-            <button type="button" class="tier-pick" data-pick-tier="batch-remediation-pack" data-zh>预订批量整改（$390–$1,500）→</button>
+            <button type="button" class="tier-pick" data-pick-tier="batch-remediation-pack" data-en>Reserve Full Library Pack ($1,200–$2,400) →</button>
+            <button type="button" class="tier-pick" data-pick-tier="batch-remediation-pack" data-zh>预订多文档包干（¥8,500 起 / $1,200–$2,400）→</button>
           </div>
         </div>
 
@@ -922,7 +922,7 @@
               <select id="tierSelect">
                 <option value="free-2page-sample" selected>Free 2-Page Sample Remediation ($0 · 24–48h proof)</option>
                 <option value="express-batch-30p">Express Batch — up to 30 Complex Pages or PDF-to-HTML ($390 / ¥2,699)</option>
-                <option value="batch-remediation-pack">Bulk Batch Remediation ($390–$1,500+ · PAC 2026 + NVDA Pack)</option>
+                <option value="batch-remediation-pack">Full Library Remediation + PAC 2026 / NVDA Pack ($1,200–$2,400 / ¥8,500+)</option>
               </select>
             </div>
             <div class="field full">
@@ -1002,7 +1002,7 @@
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://pastlight.dev/eula.html">EULA</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
       </span>
     </footer>
   </div>
@@ -1057,8 +1057,8 @@
       zh: "极速 30 页批次包 — 复杂 PDF/UA 整改或转语义 HTML5（¥2,699 / $390）"
     },
     "batch-remediation-pack": {
-      en: "Bulk Batch Remediation ($390–$1,500+ · PAC 2026 + NVDA Pack)",
-      zh: "多文档批量整改包（$390–$1,500+ · 附 PAC 2026 + NVDA 验收）"
+      en: "Full Library Remediation + PAC 2026 / NVDA Pack ($1,200–$2,400 / ¥8,500+)",
+      zh: "完整文档库批量整改包（¥8,500 起 / $1,200–$2,400 · 附 PAC 2026 + NVDA 验收）"
     }
   };
 
@@ -1369,6 +1369,9 @@
     var pdfVersion = verMatch[1];
     var capBytes = uint8.length > 26214400 ? uint8.subarray(0, 26214400) : uint8;
     var rawText = bytesToLatin1(capBytes);
+    if (uint8.length < 64 || (!/\bobj\b/.test(rawText) && !/xref|startxref|%%EOF/.test(rawText))) {
+      throw new Error("TRUNCATED_PDF");
+    }
     var objStm = await extractCompressedObjStreams(capBytes, rawText);
     var corpus = objStm.text ? (rawText + "\n" + objStm.text) : rawText;
 
@@ -1463,6 +1466,20 @@
         evEn: evEn,
         evZh: evZh
       });
+    }
+
+    if (isEncrypted) {
+      pushCheck(
+        "encryption",
+        "PDF Encryption & Stream Visibility (/Encrypt)",
+        "文档加密与结构流可读性 (/Encrypt)",
+        "PDF/UA-1 7.16 · Local Parse Notice",
+        "WARN",
+        "medium",
+        0,
+        "PDF contains an /Encrypt dictionary — encrypted object streams and metadata strings cannot be decrypted client-side; re-check an unlocked copy for full accuracy.",
+        "检测到 /Encrypt 加密字典 —— 浏览器本地无法解密受保护的对象流与元数据字符串，建议用未加密版本复检以确保准确。"
+      );
     }
 
     if (!isTagged) {
@@ -1716,8 +1733,8 @@
     var hrsLow = Math.max(0.5, Math.round((baseMins / 60) * 10) / 10);
     var hrsHigh = Math.max(hrsLow + 0.5, Math.round((hrsLow * 1.6) * 10) / 10);
 
-    var quoteUsd = pageCount <= 30 ? "$390" : (pageCount <= 100 ? "$690–$1,500" : "$1,200–$2,400+");
-    var quoteCny = pageCount <= 30 ? "¥2,699" : (pageCount <= 100 ? "¥4,999–¥10,800" : "¥8,500+");
+    var quoteUsd = pageCount <= 30 ? "$390" : (pageCount <= 100 ? "$690–$1,200" : "$1,200–$2,400+");
+    var quoteCny = pageCount <= 30 ? "¥2,699" : (pageCount <= 100 ? "¥4,999–¥8,500" : "¥8,500+");
     var rateBand = likelyScanned ? "$12–$18/page" : (!isTagged ? "$8–$14/page" : "$4–$8/page");
     var trap = detectProducerTrap(producer, creator, isTagged, langValid, displayDocTitle);
     var elapsedMs = Math.max(1, Math.round(performance.now() - t0));
@@ -1827,6 +1844,18 @@
     }
   }
 
+  function clearResultsState() {
+    lastReport = null;
+    resultsSection.hidden = true;
+    checksTbody.innerHTML = "";
+    resFileName.textContent = "Diagnostic Result";
+    resFileMeta.textContent = "";
+    notesField.value = "";
+    if (targetUrl.value.indexOf("local-pdf-check://") === 0) {
+      targetUrl.value = "";
+    }
+  }
+
   async function processUint8(uint8, fileName) {
     scanError.textContent = "";
     try {
@@ -1834,10 +1863,18 @@
       lastReport = report;
       renderReport(report);
     } catch (err) {
+      clearResultsState();
       var zh = getLang() === "zh";
-      scanError.textContent = zh
-        ? "解析失败：所选文件缺少有效 %PDF- 文件头或已损坏，请确认提交标准 PDF 文件。"
-        : "Unable to inspect file: missing valid %PDF- header or corrupted binary stream.";
+      var code = err && err.message ? err.message : "";
+      if (code === "TRUNCATED_PDF") {
+        scanError.textContent = zh
+          ? "解析失败：PDF 文件不完整或已截断（缺少对象体与 %%EOF 尾标），请确认文件未损坏。"
+          : "Unable to inspect file: truncated or incomplete PDF (missing object body / %%EOF trailer).";
+      } else {
+        scanError.textContent = zh
+          ? "解析失败：所选文件缺少有效 %PDF- 文件头或已损坏，请确认提交标准 PDF 文件。"
+          : "Unable to inspect file: missing valid %PDF- header or corrupted binary stream.";
+      }
     }
   }
 
@@ -1849,6 +1886,7 @@
       processUint8(arr, file.name || "document.pdf");
     };
     reader.onerror = function () {
+      clearResultsState();
       scanError.textContent = getLang() === "zh" ? "读取本地文件失败。" : "Failed to read local file.";
     };
     reader.readAsArrayBuffer(file);
@@ -1907,7 +1945,7 @@
   });
 
   dropzone.addEventListener("click", function (ev) {
-    if (ev.target.tagName === "BUTTON") return;
+    if (ev.target && ev.target.closest && ev.target.closest("button")) return;
     fileInput.click();
   });
 
@@ -2002,7 +2040,7 @@
     statusMsg.textContent = zh ? "正在提交申请至 Past Light 边缘节点..." : "Submitting request to Past Light Edge...";
     var subject = (zh ? "[PDF/UA免费2页样卷] " : "[PDF/UA Sample & Batch] ") + uVal;
     var bodyText = "Target: " + uVal + "\nContact: " + cVal + "\nTier: " + tierSelect.value + "\n\n" + notesField.value.trim();
-    var mailHref = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+    var mailHref = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
 
     fetch("https://api.pastlight.dev/v1/intake", {
       method: "POST",
@@ -2029,7 +2067,7 @@
         }
       })
       .catch(function () {
-        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端发送至 he2619522@gmail.com。" : "Network fallback — opening email client for he2619522@gmail.com.";
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端发送至 hello@pastlight.dev。" : "Network fallback — opening email client for hello@pastlight.dev.";
         window.location.href = mailHref;
       })
       .finally(function () {
