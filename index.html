@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free ADA Title II &amp; PDF/UA Accessibility Checker (Zero-Upload, 100% Browser Local) — Past Light</title>
+<meta name="description" content="Free instant ADA Title II (April 26, 2027) and PDF/UA accessibility checker running 100% locally in your browser with zero file upload. Inspect /StructTreeRoot, /MarkInfo, /Lang, /DisplayDocTitle, /Outlines, /Tabs /S, /Figure /Alt, and macOS Quartz/Canva/PowerPoint export traps in 200ms." />
+<link rel="canonical" href="https://pastlight.dev/pdf-check.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='7' y='8' width='3' height='16' rx='1' fill='%23F0415E'/%3E%3Crect x='13' y='15' width='12' height='2' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Free Zero-Upload ADA Title II &amp; PDF/UA Checker — Runs 100% Locally in Browser" />
+<meta property="og:description" content="Check if your PDF is tagged and ready for the April 26, 2027 US DOJ ADA Title II deadline in 200ms. Files never leave your browser RAM." />
+<meta property="og:url" content="https://pastlight.dev/pdf-check.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Free Zero-Upload ADA Title II &amp; PDF/UA Checker — Past Light" />
+<meta name="twitter:description" content="Instant 100% browser-local PDF/UA readiness score (0-100), export trap detector, and remediation hours estimate. Zero server upload." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Past Light Zero-Upload ADA Title II & PDF/UA Checker",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://pastlight.dev/pdf-check.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "100% browser-local PDF/UA and ADA Title II structural accessibility checker with zero file uploads. Inspects /StructTreeRoot, /MarkInfo, /Lang, /Title, /DisplayDocTitle, /Outlines, /Tabs /S, /Figure /Alt, and PDF producer export traps."
+}
+</script>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #686868;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --ok: #0F766E;
+    --warn: #B45309;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #8C8C8C;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --ok: #34D399;
+      --warn: #FBBF24;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #8C8C8C;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --ok: #34D399;
+    --warn: #FBBF24;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -96px;
+    z-index: 999;
+    background: var(--ink);
+    color: var(--surface);
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 2px solid var(--accent);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    top: 12px;
+    color: var(--surface);
+    border-bottom: 2px solid var(--accent);
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 72px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 32px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  nav { display: flex; align-items: center; gap: 12px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 12px; max-width: 880px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 790px; margin-bottom: 20px; }
+  .privacy-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--surface);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 13px 18px;
+    margin-bottom: 22px;
+    font-size: 13.5px;
+  }
+  .privacy-strip strong { color: var(--ink); }
+  .privacy-strip span { color: var(--muted); }
+  .privacy-pill {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--trough);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 24px 26px 26px;
+    margin-bottom: 22px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 18px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .dropzone {
+    position: relative;
+    background: var(--trough);
+    border: 1.5px dashed var(--blue-axis);
+    border-radius: 8px;
+    padding: 34px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .dropzone:hover,
+  .dropzone.drag-over {
+    border-color: var(--accent);
+    background: var(--bg);
+  }
+  .dropzone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink);
+    border-bottom: 2px solid var(--accent);
+  }
+  .dropzone-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .dropzone-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .dropzone-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .file-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 9px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: var(--shadow-lift);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .scan-error {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    min-height: 18px;
+  }
+  .results-area[hidden] { display: none; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .kpi-card.focal {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .kpi-card::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .kpi-card.focal::before { background: var(--accent); }
+  .kpi-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .kpi-value {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .kpi-value.sm { font-size: 17px; padding-top: 4px; }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .c-pass { color: var(--ok); }
+  .c-warn { color: var(--warn); }
+  .c-fail { color: var(--accent); }
+  .trap-banner {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .trap-banner.clean {
+    border-left-color: var(--blue-tick);
+  }
+  .trap-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .trap-banner.clean .trap-tag { color: var(--ink); }
+  .trap-banner p { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .table-wrap { overflow-x: auto; margin-bottom: 16px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--blue-axis);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  .chk-title { font-weight: 600; color: var(--ink); display: block; }
+  .chk-std { font-family: var(--mono); font-size: 11px; color: var(--subtle); }
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pill-fail { color: var(--accent); background: rgba(199, 32, 67, 0.12); border: 1px solid var(--accent); }
+  .pill-warn { color: var(--warn); background: rgba(180, 83, 9, 0.12); border: 1px solid var(--warn); }
+  .pill-pass { color: var(--ok); background: rgba(15, 118, 110, 0.12); border: 1px solid var(--ok); }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .telemetry-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .cta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .cta-tier {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cta-tier.featured {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .cta-tier-name { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
+  .cta-tier-price { font-size: 21px; font-weight: 700; color: var(--ink); margin: 2px 0 4px; }
+  .cta-tier-desc { font-size: 13px; color: var(--muted); }
+  .tier-pick {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 0;
+    width: fit-content;
+    cursor: pointer;
+  }
+  .tier-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 84px; font-family: var(--mono); font-size: 12px; }
+  .auth-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 15px;
+    margin: 12px 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .check-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 3px; cursor: pointer; flex: 0 0 15px; }
+  .legal-reminder {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .faq-item {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 15px 16px;
+  }
+  .faq-item::before {
+    content: "";
+    display: block;
+    width: 14px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .faq-item p { font-size: 13.5px; color: var(--muted); margin: 0; }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-en>Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-zh>跳转到主内容</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://pastlight.dev/">Past Light</a>
+      <nav aria-label="Primary navigation">
+        <a class="nav-active" href="https://pastlight.dev/pdf-check.html" data-en>Free PDF Checker</a>
+        <a class="nav-active" href="https://pastlight.dev/pdf-check.html" data-zh>免费 PDF 体检</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/pdf-accessibility.html">PDF/UA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/ai-rescue.html">AI Rescue</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <div class="kicker" data-en>Free Zero-Upload Tool · US DOJ ADA Title II (2027-04-26) &amp; EU EAA PDF/UA Pre-Check</div>
+      <div class="kicker" data-zh>免费零上传工具 · 美国司法部 ADA Title II（2027-04-26 截止）与欧盟 EAA 无障碍自检</div>
+
+      <h1 data-en>Instant ADA Title II &amp; PDF/UA Readiness Checker — 100% inside your browser.</h1>
+      <h1 data-zh>200 毫秒极速 PDF/UA 与 ADA Title II 无障碍体检 —— 100% 浏览器本地运行，文件绝不上传。</h1>
+
+      <p class="lead" data-en>Drop any PDF to inspect its real internal objects in under 200ms: structure tag tree (/StructTreeRoot), /MarkInfo, /Lang, /Title, /DisplayDocTitle, /Outlines, /Tabs /S reading order, missing /Figure /Alt estimates, and hidden macOS Quartz / Canva / PowerPoint / InDesign export traps. Your PDF never leaves browser memory.</p>
+      <p class="lead" data-zh>拖入任意 PDF 文件，200 毫秒内直接在浏览器内存解析底层二进制结构：核验文档标签树（/StructTreeRoot）、/MarkInfo、/Lang、/Title 与 /DisplayDocTitle、书签导航（/Outlines）、阅读顺序（/Tabs /S）、/Figure 替代文本缺失估算，以及 macOS Quartz / Canva / PowerPoint / InDesign 常见导出陷阱。</p>
+
+      <div class="privacy-strip">
+        <div>
+          <strong data-en>Zero-Upload Privacy Guarantee:</strong>
+          <strong data-zh>零上传隐私承诺：</strong>
+          <span data-en>All binary parsing &amp; Flate object-stream decompression runs locally in browser RAM. Zero bytes of your PDF are ever sent to any server.</span>
+          <span data-zh>全部二进制解析与 Flate 对象流解压均在本地浏览器内存完成，您的 PDF 零字节外传、断网亦可照常检测。</span>
+        </div>
+        <div class="privacy-pill" id="privacyCounter" data-en>UPLOADED: 0 BYTES</div>
+        <div class="privacy-pill" id="privacyCounterZh" data-zh>已上传字节：0 B</div>
+      </div>
+
+      <section class="sheet" id="checker-stage">
+        <div class="sheet-head">
+          <h2 data-en>1. Drop a Local PDF — or Try a Built-In Sample in 1 Second</h2>
+          <h2 data-zh>1. 拖入本地 PDF —— 或零文件一键试跑真实样例</h2>
+          <span class="meta" data-en>Supports PDF 1.3–2.0 · Raw &amp; Flate /ObjStm streams · Offline-capable</span>
+          <span class="meta" data-zh>支持 PDF 1.3–2.0 · 原生支持压缩对象流（/ObjStm）· 纯本地计算</span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+
+        <div class="dropzone" id="dropzone" role="region" aria-label="PDF file drop zone">
+          <input type="file" id="pdfFileInput" class="file-input-hidden" accept=".pdf,application/pdf" />
+          <div class="dropzone-icon" aria-hidden="true">PDF</div>
+          <div class="dropzone-title" data-en>Drop your .pdf file here or select from device</div>
+          <div class="dropzone-title" data-zh>将 .pdf 文件拖到这里，或从本地选取</div>
+          <div class="dropzone-sub" data-en>Parsed strictly in local browser memory — nothing is uploaded, stored, or logged.</div>
+          <div class="dropzone-sub" data-zh>全程在浏览器内存毫秒级扫描，绝不上传云端、绝不留存任何文件内容。</div>
+          <div class="dropzone-actions">
+            <button type="button" class="btn-primary" id="chooseFileBtn">
+              <span data-en>Choose Local PDF File</span>
+              <span data-zh>选择本地 PDF 文件</span>
+            </button>
+            <button type="button" class="btn-secondary" id="sampleFailBtn">
+              <span data-en>Try Sample: Failing Brochure (macOS Quartz)</span>
+              <span data-zh>一键试跑：未打标高危样例（macOS Quartz）</span>
+            </button>
+            <button type="button" class="btn-secondary" id="samplePassBtn">
+              <span data-en>Try Sample: Compliant Tagged PDF/UA</span>
+              <span data-zh>一键试跑：合规已打标 PDF/UA 样例</span>
+            </button>
+          </div>
+        </div>
+        <div class="scan-error" id="scanError" role="alert" aria-live="assertive"></div>
+      </section>
+
+      <section class="sheet results-area" id="resultsSection" hidden aria-live="polite">
+        <div class="sheet-head">
+          <h2 id="resFileName">Diagnostic Result</h2>
+          <span class="meta" id="resFileMeta"></span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card focal" id="kpiScoreCard">
+            <div class="kpi-label" data-en>ADA Title II Readiness Score</div>
+            <div class="kpi-label" data-zh>ADA Title II 合规就绪分</div>
+            <div class="kpi-value" id="kpiScore">--</div>
+            <div class="kpi-sub" id="kpiGrade">--</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-en>Document Profile</div>
+            <div class="kpi-label" data-zh>文档结构画像</div>
+            <div class="kpi-value sm" id="kpiProfile">--</div>
+            <div class="kpi-sub" id="kpiProfileSub">--</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-en>Est. Manual Remediation Effort</div>
+            <div class="kpi-label" data-zh>预估人工整改工时</div>
+            <div class="kpi-value sm" id="kpiEffort">--</div>
+            <div class="kpi-sub" id="kpiEffortSub">--</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-en>Fixed-Scope Quote Benchmark</div>
+            <div class="kpi-label" data-zh>一口价整改参考区间</div>
+            <div class="kpi-value sm" id="kpiQuote">--</div>
+            <div class="kpi-sub" id="kpiQuoteSub">--</div>
+          </div>
+        </div>
+
+        <div class="trap-banner" id="producerBanner">
+          <div class="trap-tag" id="producerTag">PRODUCER ANALYSIS</div>
+          <p id="producerText"></p>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="PDF/UA structural check table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-en>PDF/UA Structural Check</th>
+                <th scope="col" data-zh>PDF/UA 底层结构检测项</th>
+                <th scope="col" data-en>Status</th>
+                <th scope="col" data-zh>状态</th>
+                <th scope="col" data-en>Delta</th>
+                <th scope="col" data-zh>扣分</th>
+                <th scope="col" data-en>Local Binary Evidence &amp; Risk Impact</th>
+                <th scope="col" data-zh>本地二进制实测物证与风险说明</th>
+              </tr>
+            </thead>
+            <tbody id="checksTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="telemetry-row">
+          <span id="telemetryLeft"></span>
+          <span id="telemetryRight"></span>
+        </div>
+      </section>
+
+      <section class="sheet" id="remediation-intake">
+        <div class="sheet-head">
+          <h2 data-en>2. Need This Fixed Before April 26, 2027? Request a Free 2-Page Sample or Batch Remediation</h2>
+          <h2 data-zh>2. 需要专业团队代改？一键申请免费 2 页实改样卷或预订 $390–$1,500 批量整改</h2>
+          <span class="meta" data-en>PAC 2026 + NVDA verified · Public / non-sensitive documents only</span>
+          <span class="meta" data-zh>PAC 2026 机检全绿 + NVDA 读屏复测 · 仅受理公开非涉敏文档</span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+
+        <div class="cta-grid">
+          <div class="cta-tier featured">
+            <div>
+              <div class="cta-tier-name" data-en>Zero-Risk Proof · Start Here</div>
+              <div class="cta-tier-name" data-zh>零风险先看效果 · 推荐起点</div>
+              <div class="cta-tier-price" data-en>$0 · Free 2-Page Sample</div>
+              <div class="cta-tier-price" data-zh>¥0 · 免费 2 页实改样卷</div>
+              <div class="cta-tier-desc" data-en>Send a public PDF link and we remediate 2 real pages (or convert to WCAG 2.1 AA HTML5) with a PAC 2026 summary so you verify quality before spending $1.</div>
+              <div class="cta-tier-desc" data-zh>提交公开 PDF 链接，我们免费实改 2 页并附 PAC 2026 核验结果，让您先验货再决定批量整改。</div>
+            </div>
+            <button type="button" class="tier-pick" data-pick-tier="free-2page-sample" data-en>Select Free 2-Page Sample →</button>
+            <button type="button" class="tier-pick" data-pick-tier="free-2page-sample" data-zh>选择免费 2 页实改样卷 →</button>
+          </div>
+          <div class="cta-tier">
+            <div>
+              <div class="cta-tier-name" data-en>Express Batch Remediation</div>
+              <div class="cta-tier-name" data-zh>极速 30 页批次包</div>
+              <div class="cta-tier-price" data-en>$390 · up to 30 pages</div>
+              <div class="cta-tier-price" data-zh>¥2,699 · 30 页内复杂文档</div>
+              <div class="cta-tier-desc" data-en>Complex tables, macOS Quartz / Canva rebuilds, /TH Scope, alt text, and PAC 2026 + NVDA verification in 48–72 hours.</div>
+              <div class="cta-tier-desc" data-zh>攻克复杂表格、Quartz/Canva 无标签重建、/TH 表头与替代文本，48–72 小时交付 PAC 2026 + NVDA 验收。</div>
+            </div>
+            <button type="button" class="tier-pick" data-pick-tier="express-batch-30p" data-en>Select Express Batch ($390) →</button>
+            <button type="button" class="tier-pick" data-pick-tier="express-batch-30p" data-zh>选择极速批次包（¥2,699 / $390）→</button>
+          </div>
+          <div class="cta-tier">
+            <div>
+              <div class="cta-tier-name" data-en>Bulk Batch / Library Pack</div>
+              <div class="cta-tier-name" data-zh>多文档批量整改包</div>
+              <div class="cta-tier-price" data-en>$690–$1,500+ · batch</div>
+              <div class="cta-tier-price" data-zh>¥4,999–¥10,800+ · 批次包干</div>
+              <div class="cta-tier-desc" data-en>Multi-document catalogs, course handbooks, or PDF-to-Accessible-HTML5 migration with full PAC/NVDA verification pack.</div>
+              <div class="cta-tier-desc" data-zh>多份产品目录、高校公开手册批量整改或转 WCAG 2.1 AA 语义网页，附完整 PAC 2026 / NVDA 验收包。</div>
+            </div>
+            <button type="button" class="tier-pick" data-pick-tier="batch-remediation-pack" data-en>Reserve Bulk Batch ($390–$1,500) →</button>
+            <button type="button" class="tier-pick" data-pick-tier="batch-remediation-pack" data-zh>预订批量整改（$390–$1,500）→</button>
+          </div>
+        </div>
+
+        <form id="intakeForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="targetUrl"><span data-en>Public PDF URL or Document Page URL *</span><span data-zh>公开 PDF 链接或文档页面网址 *</span></label>
+              <input type="text" id="targetUrl" required placeholder="https://example.edu/docs/catalog-2026.pdf" />
+            </div>
+            <div class="field">
+              <label for="contactEmail"><span data-en>Work Email or WeChat ID *</span><span data-zh>工作邮箱或微信号 *</span></label>
+              <input type="text" id="contactEmail" required placeholder="webteam@organization.org" />
+            </div>
+            <div class="field full">
+              <label for="tierSelect"><span data-en>Requested Action</span><span data-zh>选择服务档位</span></label>
+              <select id="tierSelect">
+                <option value="free-2page-sample" selected>Free 2-Page Sample Remediation ($0 · 24–48h proof)</option>
+                <option value="express-batch-30p">Express Batch — up to 30 Complex Pages or PDF-to-HTML ($390 / ¥2,699)</option>
+                <option value="batch-remediation-pack">Bulk Batch Remediation ($390–$1,500+ · PAC 2026 + NVDA Pack)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="notesField"><span data-en>Scan Summary &amp; Project Notes (auto-filled after local check — edit freely)</span><span data-zh>本地体检摘要与项目说明（扫描后自动填入，可自由修改）</span></label>
+              <textarea id="notesField" placeholder="Page count, deadline, PDF/UA vs. accessible HTML5 preference..."></textarea>
+            </div>
+          </div>
+          <div class="auth-box">
+            <label class="check-item">
+              <input type="checkbox" id="authConfirm" required />
+              <span data-en>I confirm I am authorized to submit this request and that any files shared for remediation contain ONLY public/non-sensitive content (ZERO PII, HIPAA, ITAR, or US-citizen-only government contract restrictions).</span>
+              <span data-zh>我确认拥有合法授权，且后续需整改的文件严格仅为公开非涉敏文档（不含个人隐私 PII、HIPAA 医疗、ITAR 出口管制或限美国籍政府合约限制）。</span>
+            </label>
+            <div class="legal-reminder" data-en>Disclaimer: Technical PDF/UA engineering diagnostic &amp; remediation only — NOT legal advice and does not guarantee lawsuit immunity. <a href="https://pastlight.dev/pdf-accessibility.html">Full PDF/UA service details &amp; pricing →</a></div>
+            <div class="legal-reminder" data-zh>免责声明：纯 PDF/UA 工程技术诊断与整改，非律所法律意见，不构成免诉承诺。<a href="https://pastlight.dev/pdf-accessibility.html">查看完整 PDF/UA 整改与网页重构方案 →</a></div>
+          </div>
+          <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">
+              <span data-en>Submit Free 2-Page Sample / Batch Request</span>
+              <span data-zh>一键提交免费 2 页样卷 / 批量整改申请</span>
+            </button>
+            <button type="button" class="btn-secondary" id="copySummaryBtn">
+              <span data-en>Copy Local Diagnostic Summary</span>
+              <span data-zh>复制本地体检报告摘要</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="sheet" id="faq">
+        <div class="sheet-head">
+          <h2 data-en>Why Public PDFs Fail ADA Title II &amp; How This Local Scanner Works</h2>
+          <h2 data-zh>常见问答：为何大多数 PDF 过不了 ADA Title II，本地扫描器查了什么？</h2>
+          <span class="meta" data-en>Engineering transparency · Zero cloud dependency</span>
+          <span class="meta" data-zh>技术透明 · 零云端依赖</span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3 data-en>Does my PDF ever get uploaded to a server?</h3>
+            <h3 data-zh>我的 PDF 会上传到你们的服务器吗？</h3>
+            <p data-en>Never. Your browser reads the file via FileReader / ArrayBuffer and decompresses PDF Flate object streams locally using native Web DecompressionStream. You can even disconnect Wi-Fi after loading this page and scan PDFs offline.</p>
+            <p data-zh>绝对不会。浏览器通过内存读取文件并使用内置 DecompressionStream 在本地解压 PDF 对象流。页面加载完成后即使断开网络，您依然可以照常完成全部 PDF 体检。</p>
+          </div>
+          <div class="faq-item">
+            <h3 data-en>Why did my Mac or Canva PDF score under 30?</h3>
+            <h3 data-zh>为什么用 Mac 打印或 Canva 导出的 PDF 分数不到 30？</h3>
+            <p data-en>macOS "Save as PDF" (Quartz PDFContext) and standard Canva PDF exports strip or omit the /StructTreeRoot tag tree, /Lang declaration, and /DisplayDocTitle flag — making the file fail PAC 2026 and screen-reader checks immediately.</p>
+            <p data-zh>macOS“存储为 PDF”（Quartz PDFContext）与常规 Canva 导出会直接丢弃 /StructTreeRoot 结构标签树、语言标签与标题栏设置，导致文件在 PAC 2026 与读屏检测中直接挂科。</p>
+          </div>
+          <div class="faq-item">
+            <h3 data-en>Is passing this quick check enough for full legal compliance?</h3>
+            <h3 data-zh>通过本页快检就等于完全合规了吗？</h3>
+            <p data-en>No — this fast pre-check catches the structural blockers that fail 98.4% of public PDFs. Full PDF/UA-1 handoff still requires logical reading-order inspection, table /TH Scope verification, PAC 2026 (0 errors), and live NVDA screen-reader testing.</p>
+            <p data-zh>不是。本页本地快检精准拦截导致 98.4% 公开 PDF 挂科的结构性硬伤；完整 PDF/UA-1 交付还需人工校准阅读顺序、复杂表头 Scope、PAC 2026 零报错以及 NVDA 读屏实测。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span>Past Light · Zero-Upload PDF/UA &amp; ADA Title II Accessibility Checker</span>
+      <span class="footer-links">
+        <a href="https://pastlight.dev/">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/pdf-accessibility.html">PDF/UA Remediation</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/eula.html">EULA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var dropzone = document.getElementById("dropzone");
+  var fileInput = document.getElementById("pdfFileInput");
+  var chooseFileBtn = document.getElementById("chooseFileBtn");
+  var sampleFailBtn = document.getElementById("sampleFailBtn");
+  var samplePassBtn = document.getElementById("samplePassBtn");
+  var scanError = document.getElementById("scanError");
+  var resultsSection = document.getElementById("resultsSection");
+  var resFileName = document.getElementById("resFileName");
+  var resFileMeta = document.getElementById("resFileMeta");
+  var kpiScoreCard = document.getElementById("kpiScoreCard");
+  var kpiScore = document.getElementById("kpiScore");
+  var kpiGrade = document.getElementById("kpiGrade");
+  var kpiProfile = document.getElementById("kpiProfile");
+  var kpiProfileSub = document.getElementById("kpiProfileSub");
+  var kpiEffort = document.getElementById("kpiEffort");
+  var kpiEffortSub = document.getElementById("kpiEffortSub");
+  var kpiQuote = document.getElementById("kpiQuote");
+  var kpiQuoteSub = document.getElementById("kpiQuoteSub");
+  var producerBanner = document.getElementById("producerBanner");
+  var producerTag = document.getElementById("producerTag");
+  var producerText = document.getElementById("producerText");
+  var checksTbody = document.getElementById("checksTbody");
+  var telemetryLeft = document.getElementById("telemetryLeft");
+  var telemetryRight = document.getElementById("telemetryRight");
+  var intakeForm = document.getElementById("intakeForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var authConfirm = document.getElementById("authConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var copySummaryBtn = document.getElementById("copySummaryBtn");
+
+  var lastReport = null;
+
+  var TIER_LABELS = {
+    "free-2page-sample": {
+      en: "Free 2-Page Sample Remediation ($0 · 24–48h proof)",
+      zh: "免费 2 页实改样卷（¥0 · 24–48 小时交付验货）"
+    },
+    "express-batch-30p": {
+      en: "Express Batch — up to 30 Complex Pages or PDF-to-HTML ($390 / ¥2,699)",
+      zh: "极速 30 页批次包 — 复杂 PDF/UA 整改或转语义 HTML5（¥2,699 / $390）"
+    },
+    "batch-remediation-pack": {
+      en: "Bulk Batch Remediation ($390–$1,500+ · PAC 2026 + NVDA Pack)",
+      zh: "多文档批量整改包（$390–$1,500+ · 附 PAC 2026 + NVDA 验收）"
+    }
+  };
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+
+  function syncTierOptions() {
+    var lang = getLang();
+    for (var i = 0; i < tierSelect.options.length; i++) {
+      var opt = tierSelect.options[i];
+      var cfg = TIER_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+  }
+
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    targetUrl.placeholder = zh ? "https://example.org/docs/catalog-2026.pdf（或留空自动带入当前文件名）" : "https://example.edu/docs/catalog-2026.pdf";
+    contactEmail.placeholder = zh ? "工作邮箱或微信号（如 ops@company.com）" : "webteam@organization.org";
+    notesField.placeholder = zh
+      ? "本地体检后将自动填入得分、页数与失败项，您也可补充截止日期或 PDF/UA 与网页转换偏好。"
+      : "Auto-filled after local check with score, page count, and failed checks. Add deadline or HTML5 preference.";
+    document.title = zh
+      ? "免费零上传 ADA Title II 与 PDF/UA 无障碍在线体检（100% 浏览器本地运行）— Past Light"
+      : "Free ADA Title II & PDF/UA Accessibility Checker (Zero-Upload, 100% Browser Local) — Past Light";
+  }
+
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncTierOptions();
+    syncPlaceholders();
+    if (lastReport) renderReport(lastReport);
+  }
+
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function bytesToLatin1(bytes) {
+    var chunks = [];
+    var step = 32768;
+    for (var i = 0; i < bytes.length; i += step) {
+      var slice = bytes.subarray(i, Math.min(bytes.length, i + step));
+      chunks.push(String.fromCharCode.apply(null, slice));
+    }
+    return chunks.join("");
+  }
+
+  function decodePdfLiteral(raw) {
+    if (!raw) return "";
+    if (raw.length >= 2 && raw.charCodeAt(0) === 254 && raw.charCodeAt(1) === 255) {
+      var outU = "";
+      for (var u = 2; u + 1 < raw.length; u += 2) {
+        outU += String.fromCharCode((raw.charCodeAt(u) << 8) | raw.charCodeAt(u + 1));
+      }
+      return outU.replace(/\u0000/g, "").trim();
+    }
+    var out = raw
+      .replace(/\\([()\\])/g, "$1")
+      .replace(/\\n/g, " ")
+      .replace(/\\r/g, " ")
+      .replace(/\\t/g, " ")
+      .replace(/\\([0-7]{1,3})/g, function (_, oct) { return String.fromCharCode(parseInt(oct, 8)); });
+    return out.replace(/[\x00-\x1F]+/g, " ").trim();
+  }
+
+  function decodePdfHex(hex) {
+    var clean = hex.replace(/[^0-9A-Fa-f]/g, "");
+    if (clean.length % 2 === 1) clean += "0";
+    if (clean.length >= 4 && clean.slice(0, 4).toUpperCase() === "FEFF") {
+      var uOut = "";
+      for (var i = 4; i + 3 < clean.length; i += 4) {
+        uOut += String.fromCharCode(parseInt(clean.slice(i, i + 4), 16));
+      }
+      return uOut.replace(/\u0000/g, "").trim();
+    }
+    var out = "";
+    for (var j = 0; j + 1 < clean.length; j += 2) {
+      out += String.fromCharCode(parseInt(clean.slice(j, j + 2), 16));
+    }
+    return out.replace(/[\x00-\x1F]+/g, " ").trim();
+  }
+
+  function extractInfoDictText(corpus) {
+    var infoRef = corpus.match(/\/Info\s+(\d+)\s+(\d+)\s+R/);
+    if (infoRef) {
+      var objRe = new RegExp("(?:^|[\\r\\n\\s])" + infoRef[1] + "\\s+" + infoRef[2] + "\\s+obj\\b([\\s\\S]{0,4000}?)endobj");
+      var om = objRe.exec(corpus);
+      if (om) return om[1];
+    }
+    var dictRe = /<<(?:[^<>]|<<[^<>]*>>){0,2500}>>(?=\s*endobj)/g;
+    var m;
+    while ((m = dictRe.exec(corpus)) !== null) {
+      if (/\/(?:Producer|Creator|CreationDate|ModDate|Author)\b/.test(m[0]) && !/\/Type\s*\/(?:Page|Pages|Catalog|Font|XObject)\b/.test(m[0])) {
+        return m[0];
+      }
+    }
+    return "";
+  }
+
+  function extractPdfFieldString(text, keyName) {
+    var re = new RegExp("\\/" + keyName + "\\s*(?:\\(((?:\\\\.|[^\\\\()])*)\\)|<([0-9A-Fa-f\\s]{2,512})>)");
+    var m = re.exec(text);
+    if (!m) return "";
+    if (m[1] !== undefined) return decodePdfLiteral(m[1]);
+    if (m[2] !== undefined) return decodePdfHex(m[2]);
+    return "";
+  }
+
+  async function inflateBytes(rawSlice) {
+    if (typeof DecompressionStream !== "function") return null;
+    var modes = ["deflate", "deflate-raw"];
+    for (var m = 0; m < modes.length; m++) {
+      try {
+        var ds = new DecompressionStream(modes[m]);
+        var writer = ds.writable.getWriter();
+        writer.write(rawSlice);
+        writer.close();
+        var reader = ds.readable.getReader();
+        var parts = [];
+        var total = 0;
+        while (true) {
+          var step = await reader.read();
+          if (step.done) break;
+          parts.push(step.value);
+          total += step.value.byteLength;
+          if (total > 4194304) break;
+        }
+        var merged = new Uint8Array(total);
+        var pos = 0;
+        for (var p = 0; p < parts.length; p++) {
+          merged.set(parts[p], pos);
+          pos += parts[p].byteLength;
+        }
+        return merged;
+      } catch (err) {}
+    }
+    return null;
+  }
+
+  async function extractCompressedObjStreams(bytes, latin) {
+    if (typeof DecompressionStream !== "function") return { text: "", count: 0 };
+    var outChunks = [];
+    var decompressedCount = 0;
+    var re = /<<(?:[^<>]|<<[^<>]*>>)*?\/Type\s*\/ObjStm(?:[^<>]|<<[^<>]*>>)*?>>\s*stream\r?\n/g;
+    var match;
+    while ((match = re.exec(latin)) !== null && decompressedCount < 48) {
+      var header = match[0];
+      var streamStart = match.index + header.length;
+      var endIdx = latin.indexOf("endstream", streamStart);
+      if (endIdx < 0) continue;
+      var streamEnd = endIdx;
+      while (streamEnd > streamStart && (bytes[streamEnd - 1] === 10 || bytes[streamEnd - 1] === 13)) {
+        streamEnd -= 1;
+      }
+      var len = streamEnd - streamStart;
+      if (len <= 0 || len > 2097152) continue;
+      var slice = bytes.subarray(streamStart, streamEnd);
+      if (/\/FlateDecode\b/.test(header)) {
+        var inflated = await inflateBytes(slice);
+        if (inflated && inflated.length > 0) {
+          outChunks.push(bytesToLatin1(inflated));
+          decompressedCount += 1;
+        }
+      } else {
+        outChunks.push(bytesToLatin1(slice));
+        decompressedCount += 1;
+      }
+    }
+    return { text: outChunks.join("\n"), count: decompressedCount };
+  }
+
+  function countMatches(text, regex) {
+    var m = text.match(regex);
+    return m ? m.length : 0;
+  }
+
+  function detectProducerTrap(producer, creator, isTagged, hasLang, hasDisplayTitle) {
+    var combo = (producer + " " + creator).trim();
+    var lc = combo.toLowerCase();
+    if (/quartz\s*pdfcontext|macos.*quartz/i.test(combo)) {
+      return {
+        detected: true,
+        vendor: "macOS Quartz PDFContext",
+        trapEn: "macOS 'Save as PDF' / Quartz PDFContext trap detected (" + combo + "). macOS print-to-PDF strips the entire accessibility tag tree, language tag, and table structure — always re-export from source or rebuild PDF/UA tags.",
+        trapZh: "检出 macOS Quartz PDFContext 导出陷阱（" + combo + "）：在 Mac 上使用“打印 -> 存储为 PDF”会彻底剥离文档标签树、语言属性与表格表头，必须从源文档重导或人工重建 PDF/UA 标签。"
+      };
+    }
+    if (/canva/i.test(lc)) {
+      return {
+        detected: true,
+        vendor: "Canva",
+        trapEn: "Canva PDF export detected (" + combo + "). Canva exports visually rich brochures with fragmented reading order, missing /TH table headers, unlabeled vector icons, and missing PDF/UA metadata.",
+        trapZh: "检出 Canva 导出陷阱（" + combo + "）：Canva 导出的宣传册普遍存在多栏阅读顺序错乱、表格无 /TH 表头、矢量装饰未标记 Artifact 及缺少 PDF/UA 元数据。"
+      };
+    }
+    if (/powerpoint/i.test(lc)) {
+      return {
+        detected: true,
+        vendor: "Microsoft PowerPoint",
+        trapEn: "Microsoft PowerPoint export detected (" + combo + "). Slide decks commonly fail reading order, slide-graphic alt text, and /DisplayDocTitle unless explicitly fixed in Selection Pane + Acrobat/PAC.",
+        trapZh: "检出 Microsoft PowerPoint 导出文档（" + combo + "）：幻灯片导出常出现图层阅读顺序错位、图片缺替代文本及缺失 /DisplayDocTitle 窗口标题。"
+      };
+    }
+    if (/indesign/i.test(lc)) {
+      return {
+        detected: !isTagged || !hasLang || !hasDisplayTitle,
+        vendor: "Adobe InDesign",
+        trapEn: isTagged
+          ? "Adobe InDesign export detected (" + combo + "). Tagged structure exists, but verify Articles panel reading order, nested table /TH Scope attributes, and XMP pdfuaid:part=1 in PAC 2026."
+          : "Adobe InDesign untagged export trap (" + combo + "). 'Create Tagged PDF' was unchecked during export — re-export with Tagged PDF enabled or run full tag-tree remediation.",
+        trapZh: isTagged
+          ? "检出 Adobe InDesign 导出（" + combo + "）：已包含标签，但仍需在 PAC 2026 复核文章面板阅读顺序、复杂表格 Scope 及 pdfuaid:part=1 元数据。"
+          : "检出 Adobe InDesign 未打标导出陷阱（" + combo + "）：导出时未勾选 Create Tagged PDF，建议开启标签重导或进行完整标签树整改。"
+      };
+    }
+    if (/microsoft print to pdf|skia\/pdf|chromium|chrome/i.test(lc)) {
+      return {
+        detected: !isTagged || !hasDisplayTitle || !hasLang,
+        vendor: "Print-to-PDF / Browser Engine",
+        trapEn: "Browser / Print-to-PDF engine detected (" + combo + "). Print-to-PDF pipelines frequently omit /Lang, /DisplayDocTitle, bookmarks, and table header Scope attributes.",
+        trapZh: "检出浏览器 / 虚拟打印机导出（" + combo + "）：此类导出普遍缺失 /Lang、/DisplayDocTitle、书签导航与表格 Scope 属性。"
+      };
+    }
+    if (combo) {
+      return {
+        detected: !isTagged,
+        vendor: combo.slice(0, 64),
+        trapEn: isTagged
+          ? "PDF generator identified: " + combo + ". Structural tags are present; run PAC 2026 + NVDA screen-reader QA for final ADA Title II verification."
+          : "PDF generator identified: " + combo + ". Output contains no PDF/UA structure tree — requires full tagging or accessible HTML5 conversion.",
+        trapZh: isTagged
+          ? "已识别文档生成器：" + combo + "。文档具备基础标签结构，建议进一步做 PAC 2026 机检与 NVDA 读屏复核。"
+          : "已识别文档生成器：" + combo + "。导出结果不含结构标签树，需重建 PDF/UA 标签或转为 WCAG 2.1 AA 语义网页。"
+      };
+    }
+    return {
+      detected: !isTagged,
+      vendor: "Unspecified",
+      trapEn: "No /Producer or /Creator metadata found in PDF header. Verify original authoring source before planning remediation.",
+      trapZh: "文档头部未声明 /Producer 或 /Creator 生成器元数据，建议先确认源文档格式再规划整改路径。"
+    };
+  }
+
+  async function inspectPdfBytes(uint8, fileName) {
+    var t0 = performance.now();
+    var probeLen = Math.min(uint8.length, 1024);
+    var headStr = bytesToLatin1(uint8.subarray(0, probeLen));
+    var verMatch = headStr.match(/%PDF-(\d+\.\d+)/);
+    if (!verMatch) {
+      throw new Error("INVALID_PDF_HEADER");
+    }
+    var pdfVersion = verMatch[1];
+    var capBytes = uint8.length > 26214400 ? uint8.subarray(0, 26214400) : uint8;
+    var rawText = bytesToLatin1(capBytes);
+    var objStm = await extractCompressedObjStreams(capBytes, rawText);
+    var corpus = objStm.text ? (rawText + "\n" + objStm.text) : rawText;
+
+    var isEncrypted = /\/Encrypt\s+(?:\d+\s+\d+\s+R|<<)/.test(rawText);
+    var hasStructTreeRoot = /\/StructTreeRoot\s+(?:\d+\s+\d+\s+R|<<)/.test(corpus);
+    var structElemHits = countMatches(corpus, /\/S\s*\/(?:Document|Part|Sect|Div|H[1-6]?|P|L|LI|Table|TR|TH|TD|Figure|Link|Form)\b/g);
+    var isTagged = hasStructTreeRoot;
+
+    var markInfoMatch = corpus.match(/\/MarkInfo\s*<<[\s\S]{0,240}?>>/);
+    var markInfoRef = /\/MarkInfo\s+\d+\s+\d+\s+R/.test(corpus);
+    var markedTrue = (markInfoMatch && /\/Marked\s+true\b/i.test(markInfoMatch[0])) || (markInfoRef && /\/Marked\s+true\b/i.test(corpus));
+    var suspectsTrue = (markInfoMatch && /\/Suspects\s+true\b/i.test(markInfoMatch[0])) || /\/Suspects\s+true\b/i.test(corpus);
+
+    var rawLang = extractPdfFieldString(corpus, "Lang");
+    var langValid = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(rawLang);
+
+    var infoDictText = extractInfoDictText(corpus);
+    var infoTitle = infoDictText ? extractPdfFieldString(infoDictText, "Title") : "";
+    if (!infoTitle && !/\/Outlines\b/.test(corpus)) {
+      infoTitle = extractPdfFieldString(corpus, "Title");
+    }
+    var xmpTitle = "";
+    var xmpTitleBlock = corpus.match(/<dc:title\b[^>]*>([\s\S]{0,600}?)<\/dc:title>/i);
+    if (xmpTitleBlock) {
+      var liM = xmpTitleBlock[1].match(/<rdf:li\b[^>]*>([\s\S]{0,300}?)<\/rdf:li>/i);
+      xmpTitle = (liM ? liM[1] : xmpTitleBlock[1].replace(/<[^>]+>/g, "")).trim();
+    }
+    var effectiveTitle = infoTitle || xmpTitle;
+    var pdfuaMatch = corpus.match(/<pdfuaid:part\b[^>]*>\s*([^<\s]+)\s*<\/pdfuaid:part>|pdfuaid:part\s*=\s*["']([^"']+)["']/i);
+    var pdfuaPart = pdfuaMatch ? (pdfuaMatch[1] || pdfuaMatch[2] || "").trim() : "";
+
+    var displayDocTitle = /\/DisplayDocTitle\s+true\b/i.test(corpus);
+
+    var pagesCounts = [];
+    var pagesTreeRe = /\/Type\s*\/Pages\b[\s\S]{0,400}?\/Count\s+(\d+)/g;
+    var pm;
+    while ((pm = pagesTreeRe.exec(corpus)) !== null) {
+      pagesCounts.push(parseInt(pm[1], 10));
+    }
+    var pagesTreeReRev = /\/Count\s+(\d+)[\s\S]{0,200}?\/Type\s*\/Pages\b/g;
+    while ((pm = pagesTreeReRev.exec(corpus)) !== null) {
+      pagesCounts.push(parseInt(pm[1], 10));
+    }
+    var pageObjHits = countMatches(corpus, /\/Type\s*\/Page(?![A-Za-z])/g);
+    var pageCount = pagesCounts.length > 0 ? Math.max.apply(null, pagesCounts) : Math.max(1, pageObjHits);
+
+    var hasOutlines = /\/Outlines\s+(?:\d+\s+\d+\s+R|<<[\s\S]{0,200}?\/First)/.test(corpus);
+    var tabsSCount = countMatches(corpus, /\/Tabs\s*\/S\b/g);
+    var hasTabsS = tabsSCount > 0;
+
+    var imageCount = countMatches(corpus, /\/Subtype\s*\/Image\b/g);
+    var figureCount = countMatches(corpus, /\/S\s*\/Figure\b/g);
+    var altCount = countMatches(corpus, /\/(?:Alt|ActualText)\s*(?:\((?:\\.|[^\\()])+\)|<[0-9A-Fa-f\s]{2,}>)/g);
+    var missingAltEst = isTagged
+      ? (figureCount > 0 ? Math.max(0, figureCount - altCount) : (imageCount > 0 ? imageCount : 0))
+      : imageCount;
+
+    var tableCount = countMatches(corpus, /\/S\s*\/Table\b/g);
+    var thCount = countMatches(corpus, /\/S\s*\/TH\b/g);
+    var thScopeCount = countMatches(corpus, /\/Scope\s*\/(?:Column|Row|Both)\b/g);
+    var fontCount = countMatches(corpus, /\/Type\s*\/Font\b/g);
+    var likelyScanned = imageCount > 0 && fontCount === 0;
+
+    var producer = extractPdfFieldString(infoDictText || corpus, "Producer");
+    var creator = extractPdfFieldString(infoDictText || corpus, "Creator");
+    if (!producer) {
+      var xmpProd = corpus.match(/<pdf:Producer>([^<]+)<\/pdf:Producer>/i);
+      if (xmpProd) producer = xmpProd[1].trim();
+    }
+    if (!creator) {
+      var xmpCre = corpus.match(/<xmp:CreatorTool>([^<]+)<\/xmp:CreatorTool>/i);
+      if (xmpCre) creator = xmpCre[1].trim();
+    }
+
+    var score = 100;
+    var checks = [];
+    var criticalCount = 0;
+    var highCount = 0;
+
+    function pushCheck(id, titleEn, titleZh, std, status, sev, ded, evEn, evZh) {
+      if (ded > 0) score -= ded;
+      if (status === "FAIL" && sev === "critical") criticalCount += 1;
+      if (status === "FAIL" && sev === "high") highCount += 1;
+      checks.push({
+        id: id,
+        titleEn: titleEn,
+        titleZh: titleZh,
+        std: std,
+        status: status,
+        sev: sev,
+        ded: ded,
+        evEn: evEn,
+        evZh: evZh
+      });
+    }
+
+    if (!isTagged) {
+      pushCheck(
+        "struct_tree",
+        "Tagged Structure Tree (/StructTreeRoot)",
+        "无障碍标签结构树 (/StructTreeRoot)",
+        "PDF/UA-1 7.1 · WCAG 1.3.1",
+        "FAIL",
+        "critical",
+        45,
+        "Missing /StructTreeRoot — completely untagged PDF. Screen readers cannot detect headings, lists, or tables (instant ADA Title II / PAC 2026 failure).",
+        "缺失 /StructTreeRoot — 完全未打标签 PDF。读屏软件无法识别标题、列表与表格，PAC 2026 与 Title II 验收必挂。"
+      );
+    } else {
+      pushCheck(
+        "struct_tree",
+        "Tagged Structure Tree (/StructTreeRoot)",
+        "无障碍标签结构树 (/StructTreeRoot)",
+        "PDF/UA-1 7.1 · WCAG 1.3.1",
+        "PASS",
+        "pass",
+        0,
+        "Present (/StructTreeRoot found; ~" + Math.max(1, structElemHits) + " standard tag entries detected).",
+        "已检测到 /StructTreeRoot 结构树（约 " + Math.max(1, structElemHits) + " 处标准标签对象）。"
+      );
+    }
+
+    if (!markedTrue) {
+      pushCheck(
+        "mark_info",
+        "MarkInfo Declaration (/MarkInfo /Marked true)",
+        "已标记声明 (/MarkInfo /Marked true)",
+        "PDF/UA-1 7.1 · Matterhorn 06-002",
+        "FAIL",
+        "high",
+        12,
+        "Missing /MarkInfo << /Marked true >> flag in Catalog.",
+        "文档 Catalog 缺失 /MarkInfo << /Marked true >> 声明。"
+      );
+    } else if (suspectsTrue) {
+      pushCheck(
+        "mark_info",
+        "MarkInfo Declaration (/MarkInfo /Marked true)",
+        "已标记声明 (/MarkInfo /Marked true)",
+        "PDF/UA-1 7.1 · Matterhorn 06-002",
+        "WARN",
+        "medium",
+        5,
+        "/Marked true present, but /Suspects true indicates auto-tag ambiguities.",
+        "已声明 /Marked true，但 /Suspects 为真，存在自动打标歧义。"
+      );
+    } else {
+      pushCheck(
+        "mark_info",
+        "MarkInfo Declaration (/MarkInfo /Marked true)",
+        "已标记声明 (/MarkInfo /Marked true)",
+        "PDF/UA-1 7.1 · Matterhorn 06-002",
+        "PASS",
+        "pass",
+        0,
+        "/MarkInfo /Marked true verified (Suspects: false).",
+        "已验证 /MarkInfo /Marked true（无 Suspects 异常）。"
+      );
+    }
+
+    if (!langValid) {
+      pushCheck(
+        "lang",
+        "Document Language (/Lang)",
+        "文档自然语言属性 (/Lang)",
+        "PDF/UA-1 7.2 · WCAG 3.1.1",
+        "FAIL",
+        "high",
+        12,
+        rawLang ? ("Invalid BCP-47 /Lang value '" + rawLang + "'.") : "Missing /Lang tag — screen readers fall back to unpredictable OS default voice.",
+        rawLang ? ("/Lang 语言代码不规范（'" + rawLang + "'）。") : "缺失 /Lang 语言标记，读屏软件可能使用错误语音引擎朗读。"
+      );
+    } else {
+      pushCheck(
+        "lang",
+        "Document Language (/Lang)",
+        "文档自然语言属性 (/Lang)",
+        "PDF/UA-1 7.2 · WCAG 3.1.1",
+        "PASS",
+        "pass",
+        0,
+        "Valid BCP-47 language declared: /Lang (" + rawLang + ").",
+        "已声明标准 BCP-47 自然语言：/Lang (" + rawLang + ")。"
+      );
+    }
+
+    if (!effectiveTitle || !displayDocTitle) {
+      var tDed = (!effectiveTitle ? 10 : 0) + (!displayDocTitle ? 6 : 0);
+      var gapsEn = [];
+      var gapsZh = [];
+      if (!effectiveTitle) { gapsEn.push("missing /Title & XMP dc:title"); gapsZh.push("缺文档 /Title 与 XMP 标题"); }
+      if (!displayDocTitle) { gapsEn.push("missing /DisplayDocTitle true"); gapsZh.push("未开启 /DisplayDocTitle true"); }
+      pushCheck(
+        "title_display",
+        "Document Title & /DisplayDocTitle",
+        "文档标题与标题栏显示 (/Title & /DisplayDocTitle)",
+        "PDF/UA-1 7.1 · WCAG 2.4.2",
+        "FAIL",
+        !effectiveTitle ? "high" : "medium",
+        tDed,
+        gapsEn.join("; ") + (effectiveTitle ? (" (title: '" + effectiveTitle.slice(0, 40) + "')") : "") + ".",
+        gapsZh.join("；") + (effectiveTitle ? ("（标题：'" + effectiveTitle.slice(0, 34) + "'）") : "") + "。"
+      );
+    } else {
+      pushCheck(
+        "title_display",
+        "Document Title & /DisplayDocTitle",
+        "文档标题与标题栏显示 (/Title & /DisplayDocTitle)",
+        "PDF/UA-1 7.1 · WCAG 2.4.2",
+        "PASS",
+        "pass",
+        0,
+        "Title '" + effectiveTitle.slice(0, 42) + "' + /DisplayDocTitle true" + (pdfuaPart ? (" + pdfuaid:part=" + pdfuaPart) : "") + ".",
+        "标题 '" + effectiveTitle.slice(0, 34) + "' + /DisplayDocTitle true" + (pdfuaPart ? (" + pdfuaid:part=" + pdfuaPart) : "") + "。"
+      );
+    }
+
+    if (!hasTabsS) {
+      pushCheck(
+        "tabs_order",
+        "Logical Tab / Reading Order (/Tabs /S)",
+        "逻辑阅读与走焦顺序 (/Tabs /S)",
+        "PDF/UA-1 7.18.3 · WCAG 2.4.3",
+        "FAIL",
+        "medium",
+        5,
+        "No /Tabs /S (Use Document Structure) flag detected on pages — keyboard/link focus order can diverge from structure tree.",
+        "页面未声明 /Tabs /S（按文档结构顺序），键盘与链接走焦容易偏离逻辑阅读顺序。"
+      );
+    } else {
+      pushCheck(
+        "tabs_order",
+        "Logical Tab / Reading Order (/Tabs /S)",
+        "逻辑阅读与走焦顺序 (/Tabs /S)",
+        "PDF/UA-1 7.18.3 · WCAG 2.4.3",
+        "PASS",
+        "pass",
+        0,
+        "/Tabs /S structure tab order declared on " + tabsSCount + " page(s).",
+        "已在 " + tabsSCount + " 个页面声明 /Tabs /S 结构阅读顺序。"
+      );
+    }
+
+    if (pageCount > 4 && !hasOutlines) {
+      pushCheck(
+        "outlines",
+        "Navigation Bookmarks (/Outlines for >4p)",
+        "多页书签导航 (/Outlines >4 页)",
+        "WCAG 2.4.5 · Matterhorn 01-005",
+        "FAIL",
+        "medium",
+        6,
+        pageCount + "-page PDF lacks /Outlines bookmarks for rapid keyboard & screen-reader navigation.",
+        pageCount + " 页文档缺失 /Outlines 书签目录（超过 4 页需提供章节导航）。"
+      );
+    } else {
+      pushCheck(
+        "outlines",
+        "Navigation Bookmarks (/Outlines for >4p)",
+        "多页书签导航 (/Outlines >4 页)",
+        "WCAG 2.4.5 · Matterhorn 01-005",
+        "PASS",
+        "pass",
+        0,
+        hasOutlines ? "Document /Outlines bookmarks present." : (pageCount + "-page document (<=4 pages; bookmarks optional)."),
+        hasOutlines ? "已包含 /Outlines 书签导航目录。" : (pageCount + " 页短文档（<=4 页，书签为可选项）。")
+      );
+    }
+
+    if (missingAltEst > 0) {
+      var altDed = missingAltEst >= 4 ? 14 : 8;
+      pushCheck(
+        "figure_alt",
+        "Figure Alternative Text (/Figure /Alt)",
+        "图片替代文本估算 (/Figure /Alt)",
+        "WCAG 1.1.1 · Matterhorn 13-004",
+        "FAIL",
+        "high",
+        altDed,
+        "Estimated " + missingAltEst + " image(s)/figure(s) missing /Alt text (" + imageCount + " image XObjects, " + figureCount + " /Figure tags, " + altCount + " /Alt strings).",
+        "估算约 " + missingAltEst + " 处图像/图表缺失 /Alt 替代文本（检测到 " + imageCount + " 张嵌入图、" + figureCount + " 个 /Figure、" + altCount + " 条 /Alt）。"
+      );
+    } else {
+      pushCheck(
+        "figure_alt",
+        "Figure Alternative Text (/Figure /Alt)",
+        "图片替代文本估算 (/Figure /Alt)",
+        "WCAG 1.1.1 · Matterhorn 13-004",
+        "PASS",
+        "pass",
+        0,
+        figureCount > 0 ? (altCount + " /Alt descriptions cover " + figureCount + " /Figure tag(s).") : ("0 untagged image alt gaps detected (" + imageCount + " images)."),
+        figureCount > 0 ? ("已检测到 " + altCount + " 条 /Alt 覆盖 " + figureCount + " 个 /Figure 标签。") : ("未检出缺替代文本图像（" + imageCount + " 张图）。")
+      );
+    }
+
+    if (tableCount > 0 && thCount === 0) {
+      pushCheck(
+        "tables_th",
+        "Data Table Headers (/Table -> /TH)",
+        "表格表头结构 (/Table -> /TH)",
+        "WCAG 1.3.1 · Matterhorn 15-003",
+        "FAIL",
+        "high",
+        10,
+        tableCount + " /Table structure element(s) found with 0 /TH header cells — screen readers cannot announce column/row context.",
+        "检出 " + tableCount + " 个 /Table 但含 0 个 /TH 表头单元格，读屏无法播报行列标题。"
+      );
+    } else if (likelyScanned) {
+      pushCheck(
+        "tables_th",
+        "Scanned / OCR & Table Structure",
+        "扫描件 OCR 与表格结构风险",
+        "WCAG 1.4.5 · PDF/UA-1 7.1",
+        "FAIL",
+        "critical",
+        20,
+        "Detected " + imageCount + " embedded image(s) with 0 font objects — likely scanned image-only PDF requiring OCR + full rebuild.",
+        "检测到 " + imageCount + " 张嵌入图但 0 个字体对象 — 极可能为纯图扫描件，需高精度 OCR 重建。"
+      );
+    } else {
+      pushCheck(
+        "tables_th",
+        "Data Table Headers & Text Layer",
+        "表格表头与文字层核查",
+        "WCAG 1.3.1 · PDF/UA-1",
+        tableCount > 0 && thScopeCount === 0 ? "WARN" : "PASS",
+        tableCount > 0 && thScopeCount === 0 ? "medium" : "pass",
+        tableCount > 0 && thScopeCount === 0 ? 3 : 0,
+        tableCount > 0
+          ? (tableCount + " /Table, " + thCount + " /TH (" + thScopeCount + " with explicit /Scope); text fonts present.")
+          : ("Text font objects present (" + fontCount + "); verify any visual tables manually if untagged."),
+        tableCount > 0
+          ? ("检测到 " + tableCount + " 个表格、" + thCount + " 个 /TH 表头（含 /Scope " + thScopeCount + " 处）；文字层正常。")
+          : ("检测到 " + fontCount + " 个字体对象（非纯图扫描）；若含视觉表格建议人工核验。")
+      );
+    }
+
+    if (!isTagged) score = Math.min(score, 38);
+    score = Math.max(0, Math.min(100, score));
+
+    var grade = (criticalCount > 0 || score < 55) ? "CRITICAL" : ((highCount > 0 || score < 85) ? "ATTENTION" : "PASS");
+
+    var baseMins = pageCount * (likelyScanned ? 24 : (!isTagged ? 14 : (grade === "PASS" ? 2 : 7))) + missingAltEst * 3 + tableCount * 10;
+    var hrsLow = Math.max(0.5, Math.round((baseMins / 60) * 10) / 10);
+    var hrsHigh = Math.max(hrsLow + 0.5, Math.round((hrsLow * 1.6) * 10) / 10);
+
+    var quoteUsd = pageCount <= 30 ? "$390" : (pageCount <= 100 ? "$690–$1,500" : "$1,200–$2,400+");
+    var quoteCny = pageCount <= 30 ? "¥2,699" : (pageCount <= 100 ? "¥4,999–¥10,800" : "¥8,500+");
+    var rateBand = likelyScanned ? "$12–$18/page" : (!isTagged ? "$8–$14/page" : "$4–$8/page");
+    var trap = detectProducerTrap(producer, creator, isTagged, langValid, displayDocTitle);
+    var elapsedMs = Math.max(1, Math.round(performance.now() - t0));
+
+    return {
+      fileName: fileName,
+      fileBytes: uint8.length,
+      pdfVersion: pdfVersion,
+      pageCount: pageCount,
+      isEncrypted: isEncrypted,
+      isTagged: isTagged,
+      likelyScanned: likelyScanned,
+      imageCount: imageCount,
+      missingAltEst: missingAltEst,
+      objStmCount: objStm.count,
+      producer: producer,
+      creator: creator,
+      trap: trap,
+      score: score,
+      grade: grade,
+      criticalCount: criticalCount,
+      highCount: highCount,
+      hrsLow: hrsLow,
+      hrsHigh: hrsHigh,
+      quoteUsd: quoteUsd,
+      quoteCny: quoteCny,
+      rateBand: rateBand,
+      checks: checks,
+      elapsedMs: elapsedMs
+    };
+  }
+
+  function buildSummaryText(r, zh) {
+    var failed = r.checks.filter(function (c) { return c.status === "FAIL"; }).map(function (c) { return c.id; });
+    if (zh) {
+      return [
+        "本地零上传 PDF/UA 体检摘要（文件未上传）",
+        "文件: " + r.fileName + " (" + r.pageCount + " 页, " + (r.fileBytes / 1024).toFixed(1) + " KB, PDF " + r.pdfVersion + ")",
+        "就绪分: " + r.score + "/100 (" + r.grade + ") | 标签状态: " + (r.isTagged ? "已打标" : "未打标"),
+        "生成器: " + (r.producer || r.creator || "未标注") + " | 预估工时: " + r.hrsLow + "–" + r.hrsHigh + "h | 参考报价: " + r.quoteUsd + " (" + r.quoteCny + ")",
+        "失败检测项: " + (failed.length ? failed.join(", ") : "无")
+      ].join("\n");
+    }
+    return [
+      "Local Zero-Upload PDF/UA Pre-Check Summary (0 bytes uploaded)",
+      "File: " + r.fileName + " (" + r.pageCount + "p, " + (r.fileBytes / 1024).toFixed(1) + " KB, PDF " + r.pdfVersion + ")",
+      "Readiness Score: " + r.score + "/100 (" + r.grade + ") | Tagged: " + (r.isTagged ? "YES" : "NO"),
+      "Producer: " + (r.producer || r.creator || "Unspecified") + " | Est. Effort: " + r.hrsLow + "–" + r.hrsHigh + " hrs | Benchmark: " + r.quoteUsd,
+      "Failed Checks: " + (failed.length ? failed.join(", ") : "None")
+    ].join("\n");
+  }
+
+  function renderReport(r) {
+    var zh = getLang() === "zh";
+    resultsSection.hidden = false;
+    resFileName.textContent = r.fileName;
+    resFileMeta.textContent = "PDF " + r.pdfVersion + " · " + r.pageCount + (zh ? " 页" : " page(s)") + " · " + (r.fileBytes / 1024).toFixed(1) + " KB · " + r.elapsedMs + "ms" + (r.isEncrypted ? (zh ? " · 含加密标记" : " · Encrypted") : "");
+
+    kpiScore.textContent = r.score + " / 100";
+    kpiScore.className = "kpi-value " + (r.score >= 85 ? "c-pass" : (r.score >= 55 ? "c-warn" : "c-fail"));
+    kpiScoreCard.className = r.grade === "PASS" ? "kpi-card" : "kpi-card focal";
+    if (r.grade === "PASS") {
+      kpiGrade.textContent = zh ? "PASS · 具备合规基础（建议 PAC 2026 复检）" : "PASS · Ready for PAC 2026 + NVDA QA";
+    } else if (r.grade === "ATTENTION") {
+      kpiGrade.textContent = zh ? "ATTENTION · 检出重要结构缺陷需修补" : "ATTENTION · Structural gaps need remediation";
+    } else {
+      kpiGrade.textContent = zh ? "CRITICAL · 高危不合规（Title II / PAC 必挂）" : "CRITICAL · Fails ADA Title II / PAC 2026";
+    }
+
+    kpiProfile.textContent = r.pageCount + (zh ? " 页 · " : "p · ") + (r.isTagged ? (zh ? "已打标" : "Tagged") : (zh ? "未打标" : "Untagged"));
+    kpiProfileSub.textContent = (zh ? "嵌入图 " : "Images: ") + r.imageCount + (zh ? " · 缺 Alt 估算 " : " · Missing Alt est: ") + r.missingAltEst + (r.likelyScanned ? (zh ? " · 疑似扫描件" : " · Likely Scanned") : "");
+
+    kpiEffort.textContent = r.hrsLow + "–" + r.hrsHigh + (zh ? " 小时" : " hrs");
+    kpiEffortSub.textContent = r.grade === "PASS"
+      ? (zh ? "仅需 PAC 2026 与 NVDA 抽检复核" : "QA pass in PAC 2026 + NVDA")
+      : (zh ? "含标签重建、表头与读屏验证估算" : "Tag rebuild, tables, alt text & QA");
+
+    kpiQuote.textContent = zh ? (r.quoteCny + " / " + r.quoteUsd) : r.quoteUsd;
+    kpiQuoteSub.textContent = r.rateBand + (r.pageCount <= 30 ? (zh ? " · 30 页极速包适用" : " · Express <=30p batch") : (zh ? " · 批量文档包干" : " · Bulk batch pricing"));
+
+    producerBanner.className = r.trap.detected ? "trap-banner" : "trap-banner clean";
+    producerTag.textContent = (zh ? "导出源与常见陷阱识别 · " : "PRODUCER & EXPORT TRAP CHECK · ") + r.trap.vendor;
+    producerText.textContent = zh ? r.trap.trapZh : r.trap.trapEn;
+
+    var rows = [];
+    for (var i = 0; i < r.checks.length; i++) {
+      var c = r.checks[i];
+      var pCls = c.status === "PASS" ? "pill-pass" : (c.status === "WARN" ? "pill-warn" : "pill-fail");
+      var pTxt = c.status === "PASS" ? (zh ? "通过" : "PASS") : (c.status === "WARN" ? (zh ? "警示" : "WARN") : (zh ? "不通过" : "FAIL"));
+      rows.push(
+        "<tr>" +
+        "<td><span class='chk-title'>" + escapeHtml(zh ? c.titleZh : c.titleEn) + "</span><span class='chk-std'>" + escapeHtml(c.std) + "</span></td>" +
+        "<td><span class='pill " + pCls + "'>" + pTxt + "</span></td>" +
+        "<td class='mono'>" + (c.ded > 0 ? ("-" + c.ded) : "0") + "</td>" +
+        "<td>" + escapeHtml(zh ? c.evZh : c.evEn) + "</td>" +
+        "</tr>"
+      );
+    }
+    checksTbody.innerHTML = rows.join("");
+
+    telemetryLeft.textContent = (zh ? "本地解析耗时：" : "Local parse time: ") + r.elapsedMs + " ms · " + (zh ? "已解压压缩对象流：" : "Decompressed /ObjStm streams: ") + r.objStmCount;
+    telemetryRight.textContent = zh ? "网络外传字节：0 B（100% 浏览器本地完成）" : "Network upload: 0 bytes (100% browser RAM)";
+
+    notesField.value = buildSummaryText(r, zh);
+    if (!targetUrl.value.trim() || targetUrl.value.indexOf("local-pdf-check://") === 0) {
+      targetUrl.value = "local-pdf-check://" + r.fileName;
+    }
+  }
+
+  async function processUint8(uint8, fileName) {
+    scanError.textContent = "";
+    try {
+      var report = await inspectPdfBytes(uint8, fileName);
+      lastReport = report;
+      renderReport(report);
+    } catch (err) {
+      var zh = getLang() === "zh";
+      scanError.textContent = zh
+        ? "解析失败：所选文件缺少有效 %PDF- 文件头或已损坏，请确认提交标准 PDF 文件。"
+        : "Unable to inspect file: missing valid %PDF- header or corrupted binary stream.";
+    }
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var arr = new Uint8Array(reader.result);
+      processUint8(arr, file.name || "document.pdf");
+    };
+    reader.onerror = function () {
+      scanError.textContent = getLang() === "zh" ? "读取本地文件失败。" : "Failed to read local file.";
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function strToUint8(str) {
+    var arr = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) {
+      arr[i] = str.charCodeAt(i) & 255;
+    }
+    return arr;
+  }
+
+  function buildSampleUntaggedBytes() {
+    var parts = [
+      "%PDF-1.4\n",
+      "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
+      "2 0 obj << /Type /Pages /Count 6 /Kids [3 0 R] >> endobj\n",
+      "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> /XObject << /Im1 5 0 R /Im2 6 0 R >> >> /Contents 7 0 R >> endobj\n",
+      "4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n",
+      "5 0 obj << /Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length 12 >> stream\n000000000000\nendstream endobj\n",
+      "6 0 obj << /Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length 12 >> stream\n000000000000\nendstream endobj\n",
+      "7 0 obj << /Length 48 >> stream\nBT /F1 12 Tf 50 720 Td (Municipal Brochure) Tj ET\nendstream endobj\n",
+      "8 0 obj << /Producer (macOS Version 14.6 Quartz PDFContext) /Creator (Canva) >> endobj\n",
+      "trailer << /Root 1 0 R /Info 8 0 R >>\n%%EOF\n"
+    ];
+    return strToUint8(parts.join(""));
+  }
+
+  function buildSampleCompliantBytes() {
+    var xmp = "<x:xmpmeta><rdf:RDF><rdf:Description><dc:title><rdf:Alt><rdf:li>2026 Accessible Public Guide</rdf:li></rdf:Alt></dc:title><pdfuaid:part>1</pdfuaid:part></rdf:Description></rdf:RDF></x:xmpmeta>";
+    var parts = [
+      "%PDF-1.7\n",
+      "1 0 obj << /Type /Catalog /Pages 2 0 R /Lang (en-US) /MarkInfo << /Marked true >> /ViewerPreferences << /DisplayDocTitle true >> /StructTreeRoot 9 0 R /Outlines 14 0 R /Metadata 15 0 R >> endobj\n",
+      "2 0 obj << /Type /Pages /Count 6 /Kids [3 0 R] >> endobj\n",
+      "3 0 obj << /Type /Page /Parent 2 0 R /Tabs /S /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> /XObject << /Im1 5 0 R >> >> /Contents 6 0 R >> endobj\n",
+      "4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n",
+      "5 0 obj << /Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length 12 >> stream\n000000000000\nendstream endobj\n",
+      "6 0 obj << /Length 56 >> stream\nBT /F1 12 Tf 50 720 Td (Accessible Public Guide 2026) Tj ET\nendstream endobj\n",
+      "7 0 obj << /Title (2026 Accessible Public Guide) /Producer (Adobe InDesign 2026 PDF/UA) >> endobj\n",
+      "9 0 obj << /Type /StructTreeRoot /K 10 0 R >> endobj\n",
+      "10 0 obj << /Type /StructElem /S /Document /K [11 0 R 12 0 R 13 0 R] >> endobj\n",
+      "11 0 obj << /Type /StructElem /S /H1 >> endobj\n",
+      "12 0 obj << /Type /StructElem /S /Figure /Alt (Bar chart of 2026 municipal budget allocation) >> endobj\n",
+      "13 0 obj << /Type /StructElem /S /Table /K [<< /Type /StructElem /S /TR /K [<< /Type /StructElem /S /TH /A << /O /Table /Scope /Column >> >> << /Type /StructElem /S /TD >>] >>] >> endobj\n",
+      "14 0 obj << /Type /Outlines /First << /Title (Overview) >> >> endobj\n",
+      "15 0 obj << /Type /Metadata /Subtype /XML /Length " + xmp.length + " >> stream\n" + xmp + "\nendstream endobj\n",
+      "trailer << /Root 1 0 R /Info 7 0 R >>\n%%EOF\n"
+    ];
+    return strToUint8(parts.join(""));
+  }
+
+  chooseFileBtn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    fileInput.click();
+  });
+
+  dropzone.addEventListener("click", function (ev) {
+    if (ev.target.tagName === "BUTTON") return;
+    fileInput.click();
+  });
+
+  fileInput.addEventListener("change", function () {
+    if (fileInput.files && fileInput.files[0]) {
+      handleFile(fileInput.files[0]);
+      fileInput.value = "";
+    }
+  });
+
+  ["dragenter", "dragover"].forEach(function (evName) {
+    dropzone.addEventListener(evName, function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      dropzone.classList.add("drag-over");
+    });
+  });
+
+  ["dragleave", "drop"].forEach(function (evName) {
+    dropzone.addEventListener(evName, function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      dropzone.classList.remove("drag-over");
+    });
+  });
+
+  dropzone.addEventListener("drop", function (ev) {
+    var dt = ev.dataTransfer;
+    if (dt && dt.files && dt.files[0]) {
+      handleFile(dt.files[0]);
+    }
+  });
+
+  sampleFailBtn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    processUint8(buildSampleUntaggedBytes(), "sample-untagged-brochure-quartz-6p.pdf");
+  });
+
+  samplePassBtn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    processUint8(buildSampleCompliantBytes(), "sample-compliant-pdfua-6p.pdf");
+  });
+
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      var sec = document.getElementById("intakeForm");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      contactEmail.focus();
+    });
+  });
+
+  copySummaryBtn.addEventListener("click", function () {
+    var zh = getLang() === "zh";
+    var text = lastReport ? buildSummaryText(lastReport, zh) : notesField.value.trim();
+    if (!text) {
+      statusMsg.textContent = zh ? "请先拖入 PDF 或点击一键试跑样例生成摘要。" : "Scan a PDF or run a built-in sample first to copy the summary.";
+      return;
+    }
+    function done() {
+      statusMsg.textContent = zh ? "已复制本地体检摘要到剪贴板。" : "Local diagnostic summary copied to clipboard.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      done();
+    }
+  });
+
+  intakeForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim() || (lastReport ? ("local-pdf-check://" + lastReport.fileName) : "");
+    var cVal = contactEmail.value.trim();
+    if (!uVal || uVal.length < 4) {
+      statusMsg.textContent = zh ? "请填写公开 PDF 网址（或先在上方拖入本地文件）。" : "Please enter a public PDF URL (or drop a local PDF above first).";
+      targetUrl.focus();
+      return;
+    }
+    if (!cVal || cVal.length < 3) {
+      statusMsg.textContent = zh ? "请填写接收样卷与报价的邮箱或微信号。" : "Please enter a work email or WeChat ID for delivery.";
+      contactEmail.focus();
+      return;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认授权与公开非涉敏文档边界。" : "Please confirm authorization and that only public/non-sensitive docs will be shared.";
+      authConfirm.focus();
+      return;
+    }
+    var submitBtn = intakeForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交申请至 Past Light 边缘节点..." : "Submitting request to Past Light Edge...";
+    var subject = (zh ? "[PDF/UA免费2页样卷] " : "[PDF/UA Sample & Batch] ") + uVal;
+    var bodyText = "Target: " + uVal + "\nContact: " + cVal + "\nTier: " + tierSelect.value + "\n\n" + notesField.value.trim();
+    var mailHref = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "pdf-ua",
+        authorized: true,
+        contact_email: cVal,
+        target_url: uVal,
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        notes: notesField.value.trim()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。我们将在 24 小时内联系 " + cVal + " 对接免费 2 页实改样卷或批次方案。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). We will reach out to " + cVal + " within 24 hours with your free 2-page sample or batch timeline.";
+        } else {
+          statusMsg.textContent = zh ? "在线通道暂忙，正在切换邮件发送。" : "Direct intake busy — opening email fallback.";
+          window.location.href = mailHref;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端发送至 he2619522@gmail.com。" : "Network fallback — opening email client for he2619522@gmail.com.";
+        window.location.href = mailHref;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  syncLangUI();
+})();
+</script>
+</body>
+</html>
